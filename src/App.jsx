@@ -49,7 +49,6 @@ export default function App() {
       <main>
         <HeroSection onSelectTour={setSelectedTour} />
 
-        <WaveDivider topColor="#091d3a" bottomColor="#ffffff" />
         <AboutSection />
 
         <WaveDivider topColor="#ffffff" bottomColor="#f7f9fc" flip />

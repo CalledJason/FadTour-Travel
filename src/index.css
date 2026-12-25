@@ -13,6 +13,7 @@
 
   /* Tipografi */
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
 }

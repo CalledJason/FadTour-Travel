@@ -1,78 +1,101 @@
-import {
-  ArrowRight,
-  Calendar,
-  MapPin,
-  MessageCircle,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import { AGENCY_CONFIG } from '../../data/config.js';
 import { TOUR_PACKAGES } from '../../data/tours.js';
 import { formatRupiah } from '../../utils/format.js';
 import { buildQuickInquiryUrl } from '../../utils/whatsapp.js';
-import HandwrittenNote from '../ui/HandwrittenNote.jsx';
+
+// Avatar bulat di social proof (kalau mau pakai foto asli, ganti dengan <img src="/images/..." /> di bawah)
+const AVATAR_PLACEHOLDERS = [
+  { label: 'SM', className: 'bg-sky-200 text-navy' },
+  { label: 'AK', className: 'bg-amber-200 text-navy' },
+  { label: 'RP', className: 'bg-rose-200 text-navy' },
+  { label: 'DM', className: 'bg-emerald-200 text-navy' },
+];
+
+function formatDurationShort(duration = '') {
+  const match = duration.match(/(\d+)\s*Hari\s*(\d+)\s*Malam/i);
+  return match ? `${match[1]}H${match[2]}M` : duration;
+}
 
 export default function HeroSection({ onSelectTour }) {
-  const featuredTour =
-    TOUR_PACKAGES.find((item) => item.featured) || TOUR_PACKAGES[0];
+  // Foto latar & kartu kanan dipisahkan (mengambil dari tours.js)
+  const bgTour =
+    TOUR_PACKAGES.find((item) => item.id === 'bali-heritage-island') ||
+    TOUR_PACKAGES[0];
+  const cardTour =
+    TOUR_PACKAGES.find((item) => item.id === 'bromo-sunrise-gathering') ||
+    TOUR_PACKAGES[1] ||
+    TOUR_PACKAGES[0];
 
-  if (!featuredTour) return null;
+  if (!cardTour) return null;
 
   const waUrl = buildQuickInquiryUrl(
     AGENCY_CONFIG.whatsappNumber,
-    'konsultasi rencana perjalanan wisata domestik',
+    'rencana perjalanan wisata domestik',
     AGENCY_CONFIG.name
   );
+
+  const instansiStat = AGENCY_CONFIG.stats[0]?.value || '120+';
+  const pesertaStat = AGENCY_CONFIG.stats[1]?.value || '15.000+';
+  const ratingStat = AGENCY_CONFIG.stats[2]?.value || '4.9/5';
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-navy pt-28 pb-20 sm:pt-32 lg:pt-36 lg:pb-24"
+      className="relative flex min-h-screen items-center overflow-hidden bg-navy"
     >
-      {/* Background Foto Destinasi Unggulan + Scrim Biru Gelap */}
+      {/* Background Foto Hero (/public/images/bali.jpg) + Gradasi Biru Gelap */}
       <div className="absolute inset-0">
-        <img
-          src={featuredTour.image}
-          alt={featuredTour.destination}
-          className="h-full w-full object-cover object-center opacity-55"
-        />
+        {bgTour?.image && (
+          <img
+            src={bgTour.image}
+            alt={bgTour.destination}
+            className="h-full w-full object-cover object-center opacity-70"
+          />
+        )}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/82 to-navy/35"
+          className="absolute inset-0 bg-gradient-to-r from-[#071933]/92 via-[#09203f]/75 to-[#0b274b]/52"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy-deep/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#071933]/55 via-transparent to-[#071933]/25"
           aria-hidden="true"
         />
       </div>
 
-      {/* Konten Utama 2 Kolom */}
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Kolom Kiri: Headline, CTA & Statistik */}
+      {/* Konten 2 Kolom */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-28 pb-28 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-32 lg:pb-32">
+        {/* Kolom Kiri */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-crimson" aria-hidden="true" />
-            <span>Agen Perjalanan Wisata Domestik</span>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#061327]/45 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-slate-100 uppercase backdrop-blur-sm">
+            <span
+              className="h-1.5 w-3.5 rounded-full bg-crimson"
+              aria-hidden="true"
+            />
+            <span>Agen Wisata Domestik Terpercaya</span>
           </div>
 
-          <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Lebih dari sekadar perjalanan —{' '}
-            <span className="underline decoration-crimson decoration-4 underline-offset-8">
-              pengalaman
-            </span>{' '}
-            yang terencana.
+          <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+            Lebih dari sekadar liburan — ini{' '}
+            <em className="font-serif font-medium italic tracking-normal text-white">
+              perspektif baru
+            </em>{' '}
+            Nusantara.
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            {AGENCY_CONFIG.description}
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-slate-200/95 sm:text-base">
+            Partner perjalanan domestik untuk study tour sekolah, corporate trip
+            perusahaan, serta wisata individu dan keluarga ke seluruh destinasi
+            terbaik Indonesia.
           </p>
 
           {/* CTA Ganda */}
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#tours"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-crimson px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-crimson-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-crimson-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
             >
-              <span>Jelajahi Paket</span>
+              <span>Jelajahi Paket Wisata</span>
               <ArrowRight className="h-4 w-4" />
             </a>
 
@@ -80,111 +103,117 @@ export default function HeroSection({ onSelectTour }) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Konsultasi via WA</span>
+              <span>Hubungi WhatsApp</span>
             </a>
           </div>
 
-          {/* Ringkasan Kepercayaan (Social Proof) */}
-          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-7">
+          {/* Social Proof Ringkas */}
+          <div className="mt-9 flex items-center gap-3.5">
             <div className="flex -space-x-2.5" aria-hidden="true">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy bg-crimson text-xs font-bold text-white">
-                ST
-              </span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy bg-navy-soft text-xs font-bold text-white">
-                CT
-              </span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy bg-white text-xs font-bold text-navy">
-                GT
-              </span>
-            </div>
-
-            <div className="flex flex-wrap gap-x-8 gap-y-3">
-              {AGENCY_CONFIG.stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-xl font-extrabold text-white">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-slate-300">{stat.label}</p>
-                </div>
+              {AVATAR_PLACEHOLDERS.map((avatar) => (
+                <span
+                  key={avatar.label}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#0b203f] text-[11px] font-bold shadow-xs ${avatar.className}`}
+                >
+                  {avatar.label}
+                </span>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* Kolom Kanan: Floating Preview Card Paket Unggulan */}
-        <div className="relative lg:col-span-5">
-          <div className="hidden justify-end pr-6 pb-2 lg:flex">
-            <HandwrittenNote
-              text="Pilihan unggulan"
-              color="light"
-              arrow="down-left"
-              rotate="-rotate-6"
-            />
-          </div>
-
-          <article className="mx-auto max-w-md overflow-hidden rounded-3xl bg-white p-3.5 shadow-2xl lg:ml-auto lg:mr-0">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
-              <img
-                src={featuredTour.image}
-                alt={featuredTour.title}
-                className="h-full w-full object-cover transition duration-500 hover:scale-105"
-              />
-              <span className="absolute top-3 left-3 rounded-full bg-crimson px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                {featuredTour.badge}
-              </span>
-              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                <Calendar className="h-3.5 w-3.5" />
-                {featuredTour.duration}
-              </span>
-            </div>
-
-            <div className="px-2 pt-4 pb-2">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <MapPin className="h-3.5 w-3.5 text-crimson" />
-                <span>{featuredTour.destination}</span>
-              </div>
-
-              <h2 className="mt-1.5 font-display text-xl font-bold text-navy">
-                {featuredTour.title}
-              </h2>
-
-              <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
-                {featuredTour.summary}
+            <div className="text-xs leading-snug">
+              <p className="font-bold text-white">
+                {pesertaStat} peserta &amp; {instansiStat} instansi
               </p>
-
-              <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
-                <Users className="h-3.5 w-3.5 text-navy-soft" />
-                <span>{featuredTour.groupSize}</span>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                <div>
-                  <p className="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
-                    Mulai dari
-                  </p>
-                  <p className="font-display text-lg font-extrabold text-navy">
-                    {formatRupiah(featuredTour.price)}
-                    <span className="ml-1 text-xs font-medium text-slate-500">
-                      /org
-                    </span>
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectTour?.(featuredTour)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-crimson focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
-                >
-                  <span>Lihat detail</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
+              <p className="text-slate-300">
+                Rating kepuasan rata-rata {ratingStat}
+              </p>
             </div>
-          </article>
+          </div>
         </div>
+
+        {/* Kolom Kanan: Catatan Tangan + Floating Card Putih */}
+        <div className="relative lg:col-span-5">
+          <div className="mx-auto max-w-[390px] lg:mr-0 lg:ml-auto">
+            <div
+              className="mb-2.5 flex justify-end pr-4 select-none"
+              aria-hidden="true"
+            >
+              <span className="-rotate-6 font-hand text-2xl font-bold tracking-wide text-white/90 sm:text-[26px]">
+                Mulai petualangan! &#8599;
+              </span>
+            </div>
+
+            {/* Kartu Putih Polaroid */}
+            <article className="overflow-hidden rounded-[26px] bg-white p-3.5 shadow-[0_24px_60px_rgba(6,19,39,0.45)]">
+              {/* Foto Kartu Kanan (/public/images/bromo.jpg) */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-slate-100">
+                <img
+                  src={cardTour.image}
+                  alt={cardTour.title}
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                />
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-navy-deep/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                  <MapPin className="h-3 w-3 text-crimson-soft" />
+                  <span>{cardTour.destination}</span>
+                </span>
+              </div>
+
+              <div className="px-1.5 pt-4 pb-1.5">
+                <h2 className="font-display text-lg font-bold text-navy sm:text-xl">
+                  {cardTour.title}
+                </h2>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500 sm:text-[13px]">
+                  {cardTour.summary}
+                </p>
+
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-medium text-slate-400">
+                      {formatDurationShort(cardTour.duration)} &middot; Mulai dari
+                    </p>
+                    <p className="font-display text-lg font-extrabold text-crimson">
+                      {formatRupiah(cardTour.price)}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectTour?.(cardTour)}
+                    aria-label={`Lihat detail paket ${cardTour.title}`}
+                    className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-navy text-white shadow-sm transition hover:scale-105 hover:bg-crimson focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      {/* Wave Putih Berlapis di Dasar Hero */}
+      <div
+        className="pointer-events-none absolute right-0 -bottom-px left-0 z-10 overflow-hidden leading-none"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 1440 110"
+          preserveAspectRatio="none"
+          className="block h-14 w-full sm:h-20 md:h-24"
+        >
+          <path
+            d="M0,58 C340,94 740,92 1080,58 C1260,40 1370,32 1440,28 L1440,110 L0,110 Z"
+            fill="#ffffff"
+            fillOpacity="0.28"
+          />
+          <path
+            d="M0,74 C360,104 760,98 1100,66 C1260,51 1370,44 1440,42 L1440,110 L0,110 Z"
+            fill="#ffffff"
+          />
+        </svg>
       </div>
     </section>
   );
