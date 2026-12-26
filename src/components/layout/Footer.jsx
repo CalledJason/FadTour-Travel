@@ -6,6 +6,7 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
+import logoFadtour from '../../assets/LogoFadtour.png';
 import { AGENCY_CONFIG } from '../../data/config.js';
 import { SERVICES } from '../../data/company.js';
 import { buildQuickInquiryUrl } from '../../utils/whatsapp.js';
@@ -65,17 +66,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <a href="#home" className="inline-flex items-center gap-2.5">
-              <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-                <rect width="36" height="36" rx="10" className="fill-navy-soft" />
-                <path
-                  d="M7 23c4-7 7.5-7 11-2s6.5 4 11-5"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="26.5" cy="11.5" r="3" className="fill-crimson" />
-              </svg>
+              <img
+                src={logoFadtour}
+                alt={AGENCY_CONFIG.name}
+                className="h-10 w-10 shrink-0 object-contain"
+              />
               <span className="font-display text-xl font-extrabold tracking-tight text-white">
                 {AGENCY_CONFIG.shortName}
                 <span className="ml-1 text-crimson">Travel</span>

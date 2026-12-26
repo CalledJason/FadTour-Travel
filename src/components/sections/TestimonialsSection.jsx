@@ -1,11 +1,12 @@
 import { Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/socialProof.js';
+import Reveal from '../ui/Reveal.jsx';
 
 export default function TestimonialsSection() {
   return (
     <section id="testimonials" className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal variant="up" className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.2em] text-crimson uppercase">
               Testimoni Pelanggan
@@ -18,7 +19,7 @@ export default function TestimonialsSection() {
           <p className="text-sm text-slate-500">
             Ulasan dari perwakilan sekolah, perusahaan, dan keluarga.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((item, idx) => {
@@ -26,10 +27,8 @@ export default function TestimonialsSection() {
               idx % 2 === 0 ? 'bg-navy text-white' : 'bg-crimson text-white';
 
             return (
-              <figure
-                key={item.id}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-7"
-              >
+              <Reveal key={item.id} variant="up" delay={idx * 90} className="h-full">
+                <figure className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:p-7">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div
@@ -73,7 +72,8 @@ export default function TestimonialsSection() {
                     </p>
                   </div>
                 </figcaption>
-              </figure>
+                </figure>
+              </Reveal>
             );
           })}
         </div>

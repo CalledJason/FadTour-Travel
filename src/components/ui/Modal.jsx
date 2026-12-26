@@ -37,7 +37,7 @@ export default function Modal({
       aria-label={title}
     >
       <div
-        className="absolute inset-0 bg-navy-deep/75 backdrop-blur-sm transition-opacity"
+        className="animate-backdrop-fade absolute inset-0 bg-navy-deep/75 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />

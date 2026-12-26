@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Clock, MapPin, Users } from 'lucide-react';
 import { TOUR_CATEGORIES, TOUR_PACKAGES } from '../../data/tours.js';
 import { formatRupiah } from '../../utils/format.js';
+import Reveal from '../ui/Reveal.jsx';
 
 function FeaturedOverlayCard({ tour, isLarge = false, onSelect }) {
   return (
     <article
-      className={`group relative overflow-hidden rounded-3xl bg-navy shadow-md ${
+      className={`group relative overflow-hidden rounded-3xl bg-navy shadow-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
         isLarge ? 'sm:row-span-2 min-h-[380px] sm:min-h-[440px]' : 'min-h-[212px]'
       }`}
     >
@@ -71,7 +72,7 @@ function FeaturedOverlayCard({ tour, isLarge = false, onSelect }) {
 
 function StandardTourCard({ tour, onSelect }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img
           src={tour.image}
@@ -159,7 +160,7 @@ export default function ToursSection({ onSelectTour }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Blok Utama: Sidebar Filter + Asymmetric Featured / Filtered Grid */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+          <Reveal variant="up" className="lg:col-span-4 lg:sticky lg:top-28">
             <p className="text-xs font-bold tracking-[0.2em] text-crimson uppercase">
               Katalog Paket
             </p>
@@ -213,9 +214,9 @@ export default function ToursSection({ onSelectTour }) {
                 </button>
               )}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-8">
+          <Reveal variant="up" delay={100} className="lg:col-span-8">
             {isAll ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {featuredTours.slice(0, 3).map((tour, index) => (
@@ -238,13 +239,13 @@ export default function ToursSection({ onSelectTour }) {
                 ))}
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
 
         {/* Paket Lainnya (muncul saat mode "Semua" agar seluruh 6 paket terlihat tanpa duplikasi) */}
         {isAll && regularTours.length > 0 && (
           <div className="mt-12 border-t border-slate-200/80 pt-10">
-            <div className="mb-6 flex items-end justify-between gap-4">
+            <Reveal variant="up" className="mb-6 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold tracking-[0.18em] text-slate-400 uppercase">
                   Rute Lainnya
@@ -253,15 +254,16 @@ export default function ToursSection({ onSelectTour }) {
                   Opsi destinasi populer lain
                 </h3>
               </div>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {regularTours.map((tour) => (
-                <StandardTourCard
-                  key={tour.id}
-                  tour={tour}
-                  onSelect={onSelectTour}
-                />
+              {regularTours.map((tour, idx) => (
+                <Reveal key={tour.id} variant="up" delay={idx * 80} className="h-full">
+                  <StandardTourCard
+                    tour={tour}
+                    onSelect={onSelectTour}
+                  />
+                </Reveal>
               ))}
             </div>
           </div>
