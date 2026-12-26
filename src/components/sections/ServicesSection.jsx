@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { SERVICES } from '../../data/company.js';
 import HandwrittenNote from '../ui/HandwrittenNote.jsx';
+import Reveal from '../ui/Reveal.jsx';
 
 const SERVICE_ICONS = {
   GraduationCap,
@@ -20,7 +21,7 @@ export default function ServicesSection({ onSelectService }) {
   return (
     <section id="services" className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal variant="up" className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.2em] text-crimson uppercase">
               Layanan Kami
@@ -41,18 +42,18 @@ export default function ServicesSection({ onSelectService }) {
             <span>Konsultasi kebutuhan</span>
             <ArrowRight className="h-4 w-4" />
           </a>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service) => {
+          {SERVICES.map((service, idx) => {
             const Icon = SERVICE_ICONS[service.iconName] || Sparkles;
 
             return (
-              <article
-                key={service.id}
-                onClick={() => onSelectService?.(service)}
-                className="group relative flex min-h-[340px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-navy p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl sm:min-h-[370px]"
-              >
+              <Reveal key={service.id} variant="up" delay={idx * 80}>
+                <article
+                  onClick={() => onSelectService?.(service)}
+                  className="group relative flex min-h-[340px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-navy p-5 shadow-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl sm:min-h-[370px]"
+                >
                 <img
                   src={service.image}
                   alt={service.title}
@@ -93,7 +94,8 @@ export default function ServicesSection({ onSelectService }) {
                     </button>
                   </div>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

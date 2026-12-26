@@ -9,6 +9,7 @@ import {
 import { ABOUT_TABS, VALUE_PILLARS } from '../../data/company.js';
 import { TOUR_PACKAGES } from '../../data/tours.js';
 import HandwrittenNote from '../ui/HandwrittenNote.jsx';
+import Reveal from '../ui/Reveal.jsx';
 
 const PILLAR_ICONS = {
   ShieldCheck,
@@ -28,7 +29,7 @@ export default function AboutSection() {
     <section id="about" className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Kolom Kiri: Bento Photo Collage */}
-        <div className="relative lg:col-span-6">
+        <Reveal variant="up" className="relative lg:col-span-6">
           <div className="grid grid-cols-12 gap-4">
             {collageItems[0] && (
               <div className="col-span-7 overflow-hidden rounded-3xl bg-surface shadow-sm">
@@ -85,10 +86,10 @@ export default function AboutSection() {
               rotate="rotate-2"
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Kolom Kanan: Profil Perusahaan + Tabs Visi/Misi/Nilai */}
-        <div className="lg:col-span-6">
+        <Reveal variant="up" delay={120} className="lg:col-span-6">
           <p className="text-xs font-bold tracking-[0.2em] text-crimson uppercase">
             Tentang Kami
           </p>
@@ -168,7 +169,7 @@ export default function AboutSection() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

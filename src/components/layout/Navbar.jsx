@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
+import logoFadtour from '../../assets/LogoFadtour.png';
 import { AGENCY_CONFIG } from '../../data/config.js';
 import { buildQuickInquiryUrl } from '../../utils/whatsapp.js';
 
@@ -58,28 +59,13 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={() => setIsMenuOpen(false)}
-          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+          className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
         >
-          <svg
-            viewBox="0 0 36 36"
-            className="h-9 w-9 shrink-0"
-            aria-hidden="true"
-          >
-            <rect
-              width="36"
-              height="36"
-              rx="10"
-              className={useSolidBar ? 'fill-navy' : 'fill-white/15'}
-            />
-            <path
-              d="M7 23c4-7 7.5-7 11-2s6.5 4 11-5"
-              fill="none"
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            <circle cx="26.5" cy="11.5" r="3" className="fill-crimson" />
-          </svg>
+          <img
+            src={logoFadtour}
+            alt={AGENCY_CONFIG.name}
+            className="h-10 w-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
           <span className="font-display text-xl font-extrabold tracking-tight">
             <span className={useSolidBar ? 'text-navy' : 'text-white'}>
               {AGENCY_CONFIG.shortName}
@@ -107,10 +93,10 @@ export default function Navbar() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-crimson-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+            className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-crimson-hover hover:shadow-lg active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
           >
             <MessageCircle className="h-4 w-4" />
-            <span>Tanya via WA</span>
+            <span>Hubungi Kami</span>
           </a>
         </div>
 
@@ -130,7 +116,7 @@ export default function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg lg:hidden">
+        <div className="animate-dropdown border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg lg:hidden">
           <nav aria-label="Navigasi mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a

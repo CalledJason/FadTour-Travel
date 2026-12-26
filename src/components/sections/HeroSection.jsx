@@ -67,7 +67,7 @@ export default function HeroSection({ onSelectTour }) {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-28 pb-28 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-32 lg:pb-32">
         {/* Kolom Kiri */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#061327]/45 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-slate-100 uppercase backdrop-blur-sm">
+          <div className="animate-hero-up inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#061327]/45 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-slate-100 uppercase backdrop-blur-sm">
             <span
               className="h-1.5 w-3.5 rounded-full bg-crimson"
               aria-hidden="true"
@@ -75,7 +75,10 @@ export default function HeroSection({ onSelectTour }) {
             <span>Agen Wisata Domestik Terpercaya</span>
           </div>
 
-          <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">
+          <h1
+            className="animate-hero-up mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.6rem]"
+            style={{ animationDelay: '90ms' }}
+          >
             Lebih dari sekadar liburan — ini{' '}
             <em className="font-serif font-medium italic tracking-normal text-white">
               perspektif baru
@@ -83,17 +86,23 @@ export default function HeroSection({ onSelectTour }) {
             Nusantara.
           </h1>
 
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-slate-200/95 sm:text-base">
+          <p
+            className="animate-hero-up mt-6 max-w-xl text-sm leading-relaxed text-slate-200/95 sm:text-base"
+            style={{ animationDelay: '180ms' }}
+          >
             Partner perjalanan domestik untuk study tour sekolah, corporate trip
             perusahaan, serta wisata individu dan keluarga ke seluruh destinasi
             terbaik Indonesia.
           </p>
 
           {/* CTA Ganda */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div
+            className="animate-hero-up mt-8 flex flex-wrap items-center gap-3.5"
+            style={{ animationDelay: '260ms' }}
+          >
             <a
               href="#tours"
-              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-crimson-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-crimson-hover hover:shadow-xl active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
             >
               <span>Jelajahi Paket Wisata</span>
               <ArrowRight className="h-4 w-4" />
@@ -103,7 +112,7 @@ export default function HeroSection({ onSelectTour }) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Hubungi WhatsApp</span>
@@ -111,7 +120,10 @@ export default function HeroSection({ onSelectTour }) {
           </div>
 
           {/* Social Proof Ringkas */}
-          <div className="mt-9 flex items-center gap-3.5">
+          <div
+            className="animate-hero-up mt-9 flex items-center gap-3.5"
+            style={{ animationDelay: '340ms' }}
+          >
             <div className="flex -space-x-2.5" aria-hidden="true">
               {AVATAR_PLACEHOLDERS.map((avatar) => (
                 <span
@@ -135,10 +147,13 @@ export default function HeroSection({ onSelectTour }) {
         </div>
 
         {/* Kolom Kanan: Catatan Tangan + Floating Card Putih */}
-        <div className="relative lg:col-span-5">
+        <div
+          className="animate-hero-up relative lg:col-span-5"
+          style={{ animationDelay: '220ms' }}
+        >
           <div className="mx-auto max-w-[390px] lg:mr-0 lg:ml-auto">
             <div
-              className="mb-2.5 flex justify-end pr-4 select-none"
+              className="animate-hero-float mb-2.5 flex justify-end pr-4 select-none"
               aria-hidden="true"
             >
               <span className="-rotate-6 font-hand text-2xl font-bold tracking-wide text-white/90 sm:text-[26px]">
@@ -147,7 +162,7 @@ export default function HeroSection({ onSelectTour }) {
             </div>
 
             {/* Kartu Putih Polaroid */}
-            <article className="overflow-hidden rounded-[26px] bg-white p-3.5 shadow-[0_24px_60px_rgba(6,19,39,0.45)]">
+            <article className="overflow-hidden rounded-[26px] bg-white p-3.5 shadow-[0_24px_60px_rgba(6,19,39,0.45)] transition-transform duration-500 ease-out hover:-translate-y-1.5">
               {/* Foto Kartu Kanan (/public/images/bromo.jpg) */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-slate-100">
                 <img

@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
-  Check,
   Clock,
-  Copy,
   Info,
   Mail,
   MapPin,
@@ -17,6 +15,7 @@ import {
   buildQuickInquiryUrl,
   buildWhatsAppUrl,
 } from '../../utils/whatsapp.js';
+import Reveal from '../ui/Reveal.jsx';
 
 const CUSTOM_OPTION = 'Custom Trip / Belum Memilih Paket';
 
@@ -63,9 +62,7 @@ export default function ContactSection({ preselectedPackage = '' }) {
     departureDate: '',
     notes: '',
   });
-  const [copied, setCopied] = useState(false);
   const [submittedUrl, setSubmittedUrl] = useState('');
-  const copyTimerRef = useRef(null);
 
   const minDate = useMemo(() => getTodayLocalISO(), []);
 
@@ -77,17 +74,6 @@ export default function ContactSection({ preselectedPackage = '' }) {
       }));
     }
   }, [preselectedPackage]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const previewMessage = useMemo(
-    () => buildInquiryMessage(formData, AGENCY_CONFIG.name),
-    [formData]
-  );
 
   const directWaUrl = useMemo(
     () =>
@@ -111,20 +97,10 @@ export default function ContactSection({ preselectedPackage = '' }) {
     if (submittedUrl) setSubmittedUrl('');
   };
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(previewMessage);
-      setCopied(true);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   const handleSubmit = (event) => {
     event.preventDefault();
-    const waUrl = buildWhatsAppUrl(AGENCY_CONFIG.whatsappNumber, previewMessage);
+    const message = buildInquiryMessage(formData, AGENCY_CONFIG.name);
+    const waUrl = buildWhatsAppUrl(AGENCY_CONFIG.whatsappNumber, message);
     setSubmittedUrl(waUrl);
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
@@ -135,7 +111,7 @@ export default function ContactSection({ preselectedPackage = '' }) {
   return (
     <section id="contact" className="bg-navy py-20 sm:py-24 lg:py-28">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-8">
-        <div className="lg:col-span-5">
+        <Reveal variant="up" className="lg:col-span-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-white uppercase">
             <span className="h-2 w-2 rounded-full bg-crimson" aria-hidden="true" />
             <span>Hubungi Kami</span>
@@ -234,12 +210,12 @@ export default function ContactSection({ preselectedPackage = '' }) {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7">
+        <Reveal variant="up" delay={120} className="lg:col-span-7">
           <div className="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
             <h3 className="font-display text-2xl font-bold text-navy">
-              Formulir Inquiry Perjalanan
+              Formulir Pemesanan
             </h3>
             <p className="mt-1.5 text-sm text-slate-500">
               Lengkapi kebutuhan rombongan kamu untuk mendapatkan estimasi biaya
@@ -371,41 +347,12 @@ export default function ContactSection({ preselectedPackage = '' }) {
                 />
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-surface-alt/65 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold tracking-wide text-navy uppercase">
-                    Pratinjau Pesan WhatsApp
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-navy transition hover:border-navy"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        <span className="text-emerald-700">Tersalin</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>Salin Pesan</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <pre className="mt-2.5 max-h-40 overflow-y-auto whitespace-pre-wrap font-body text-xs leading-relaxed text-slate-700">
-                  {previewMessage}
-                </pre>
-              </div>
-
               <button
                 type="submit"
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-crimson px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-crimson-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
               >
                 <Send className="h-4 w-4" />
-                <span>Kirim Inquiry via WhatsApp</span>
+                <span>Kirim Form di Whatsapp</span>
               </button>
 
               {submittedUrl && (
@@ -434,7 +381,7 @@ export default function ContactSection({ preselectedPackage = '' }) {
               </p>
             </form>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

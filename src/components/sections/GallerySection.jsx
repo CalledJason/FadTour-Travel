@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Expand, MapPin } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/socialProof.js';
 import HandwrittenNote from '../ui/HandwrittenNote.jsx';
+import Reveal from '../ui/Reveal.jsx';
 
 const GALLERY_FILTERS = ['Semua', 'Study Tour', 'Corporate', 'Domestik'];
 
@@ -21,7 +22,7 @@ export default function GallerySection({ onOpenLightbox }) {
   return (
     <section id="gallery" className="bg-surface py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Reveal variant="up" className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-bold tracking-[0.2em] text-crimson uppercase">
               Galeri Perjalanan
@@ -59,9 +60,10 @@ export default function GallerySection({ onOpenLightbox }) {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal variant="up" delay={100}>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item, idx) => (
             <button
               key={item.id}
@@ -108,7 +110,8 @@ export default function GallerySection({ onOpenLightbox }) {
               </div>
             </button>
           ))}
-        </div>
+          </div>
+        </Reveal>
 
         <div className="mt-6 flex justify-center sm:justify-start sm:pl-4">
           <HandwrittenNote
