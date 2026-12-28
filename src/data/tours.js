@@ -11,7 +11,7 @@ export const TOUR_PACKAGES = [
     price: 1850000,
     badge: 'Terpopuler',
     featured: true,
-    image: '/images/bali.jpg',
+    image: '/images/Bali.jpg',
     summary:
       'Kunjungan edukatif dan rekreasi pulau dengan perpaduan wisata bahari, budaya, serta sesi refleksi siswa di destinasi ikonik Bali.',
     facilities: [
@@ -55,7 +55,7 @@ export const TOUR_PACKAGES = [
     price: 1150000,
     badge: 'Favorit Kantor',
     featured: true,
-    image: '/images/bromo.jpg',
+    image: '/images/Bromo.jpg',
     summary:
       'Paket penyegaran tim perusahaan dengan aktivitas fun games di alam terbuka dan tur Jeep 4x4 mengejar matahari terbit di kaldera Bromo.',
     facilities: [
@@ -89,7 +89,7 @@ export const TOUR_PACKAGES = [
     price: 3950000,
     badge: 'Premium',
     featured: true,
-    image: '/images/labuan-bajo.jpg',
+    image: '/images/LabuanBajo.jpg',
     summary:
       'Petualangan bahari menyusuri pulau-pulau ikonik dengan kapal phinisi, trekking bukit savana Pulau Padar, dan snorkeling perairan jernih.',
     facilities: [

@@ -3,6 +3,7 @@ import { AGENCY_CONFIG } from '../../data/config.js';
 import { TOUR_PACKAGES } from '../../data/tours.js';
 import { formatRupiah } from '../../utils/format.js';
 import { buildQuickInquiryUrl } from '../../utils/whatsapp.js';
+import TiltCard from '../ui/TiltCard.jsx';
 
 // Avatar bulat di social proof (kalau mau pakai foto asli, ganti dengan <img src="/images/..." /> di bawah)
 const AVATAR_PLACEHOLDERS = [
@@ -162,7 +163,8 @@ export default function HeroSection({ onSelectTour }) {
             </div>
 
             {/* Kartu Putih Polaroid */}
-            <article className="overflow-hidden rounded-[26px] bg-white p-3.5 shadow-[0_24px_60px_rgba(6,19,39,0.45)] transition-transform duration-500 ease-out hover:-translate-y-1.5">
+            <TiltCard maxTilt={9} scale={1.02} className="rounded-[26px]">
+              <article className="overflow-hidden rounded-[26px] bg-white p-3.5 shadow-[0_24px_60px_rgba(6,19,39,0.45)]">
               {/* Foto Kartu Kanan (/public/images/bromo.jpg) */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-slate-100">
                 <img
@@ -204,7 +206,8 @@ export default function HeroSection({ onSelectTour }) {
                   </button>
                 </div>
               </div>
-            </article>
+              </article>
+            </TiltCard>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { Expand, MapPin } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/socialProof.js';
 import HandwrittenNote from '../ui/HandwrittenNote.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../ui/TiltCard.jsx';
 
 const GALLERY_FILTERS = ['Semua', 'Study Tour', 'Corporate', 'Domestik'];
 
@@ -65,17 +66,22 @@ export default function GallerySection({ onOpenLightbox }) {
         <Reveal variant="up" delay={100}>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item, idx) => (
-            <button
+            <TiltCard
               key={item.id}
-              type="button"
-              onClick={() => onOpenLightbox?.(item.originalIndex)}
-              aria-label={`Perbesar foto ${item.title}`}
-              className={`group relative cursor-pointer overflow-hidden rounded-3xl bg-navy text-left shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson ${
+              maxTilt={6}
+              scale={1.015}
+              className={`rounded-3xl ${
                 activeFilter === 'Semua' && idx === 0
                   ? 'sm:col-span-2 lg:col-span-2 aspect-[16/9] lg:aspect-[16/7]'
                   : 'aspect-[4/3]'
               }`}
             >
+              <button
+                type="button"
+                onClick={() => onOpenLightbox?.(item.originalIndex)}
+                aria-label={`Perbesar foto ${item.title}`}
+                className="group relative h-full w-full cursor-pointer overflow-hidden rounded-3xl bg-navy text-left shadow-sm transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+              >
               <img
                 src={item.src}
                 alt={item.title}
@@ -108,7 +114,8 @@ export default function GallerySection({ onOpenLightbox }) {
                   {item.caption}
                 </p>
               </div>
-            </button>
+              </button>
+            </TiltCard>
           ))}
           </div>
         </Reveal>

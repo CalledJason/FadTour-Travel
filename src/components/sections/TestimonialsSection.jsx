@@ -1,6 +1,7 @@
 import { Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/socialProof.js';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../ui/TiltCard.jsx';
 
 export default function TestimonialsSection() {
   return (
@@ -28,7 +29,8 @@ export default function TestimonialsSection() {
 
             return (
               <Reveal key={item.id} variant="up" delay={idx * 90} className="h-full">
-                <figure className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md sm:p-7">
+                <TiltCard maxTilt={6} scale={1.015} className="h-full rounded-3xl">
+                  <figure className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md sm:p-7">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div
@@ -72,7 +74,8 @@ export default function TestimonialsSection() {
                     </p>
                   </div>
                 </figcaption>
-                </figure>
+                  </figure>
+                </TiltCard>
               </Reveal>
             );
           })}
