@@ -87,7 +87,7 @@ export const SERVICES = [
     title: 'Corporate Trip & Gathering',
     shortDesc: 'Rapat kerja, outing tahunan, dan team building perusahaan.',
     iconName: 'Briefcase',
-    image: '/images/bromo.jpg',
+    image: '/images/Bromo.jpg',
     audience: 'Perusahaan, BUMN, Startup & Organisasi',
     overview:
       'Membantu perusahaan menjaga semangat dan kekompakan tim lewat rangkaian outing terencana — mulai dari sewa ruang rapat, outbound, hingga acara makan malam bersama.',
@@ -103,7 +103,7 @@ export const SERVICES = [
     title: 'Personal & Group Travel',
     shortDesc: 'Liburan keluarga, reuni, dan private trip sesuai jadwalmu.',
     iconName: 'Palmtree',
-    image: '/images/labuan-bajo.jpg',
+    image: '/images/LabuanBajo.jpg',
     audience: 'Keluarga, Sahabat, Komunitas & Wisatawan Individu',
     overview:
       'Solusi praktis bagi kamu yang ingin berlibur ke destinasi domestik tanpa repot mengurus penginapan, transportasi lokal, dan urutan destinasi satu per satu.',

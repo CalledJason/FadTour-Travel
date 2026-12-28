@@ -8,6 +8,7 @@ import {
 import { SERVICES } from '../../data/company.js';
 import HandwrittenNote from '../ui/HandwrittenNote.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../ui/TiltCard.jsx';
 
 const SERVICE_ICONS = {
   GraduationCap,
@@ -50,10 +51,11 @@ export default function ServicesSection({ onSelectService }) {
 
             return (
               <Reveal key={service.id} variant="up" delay={idx * 80}>
-                <article
-                  onClick={() => onSelectService?.(service)}
-                  className="group relative flex min-h-[340px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-navy p-5 shadow-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl sm:min-h-[370px]"
-                >
+                <TiltCard maxTilt={8} scale={1.02} className="rounded-3xl">
+                  <article
+                    onClick={() => onSelectService?.(service)}
+                    className="group relative flex min-h-[340px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-navy p-5 shadow-md transition-shadow duration-300 ease-out hover:shadow-xl sm:min-h-[370px]"
+                  >
                 <img
                   src={service.image}
                   alt={service.title}
@@ -94,7 +96,8 @@ export default function ServicesSection({ onSelectService }) {
                     </button>
                   </div>
                 </div>
-                </article>
+                  </article>
+                </TiltCard>
               </Reveal>
             );
           })}

@@ -3,14 +3,20 @@ import { ArrowRight, Clock, MapPin, Users } from 'lucide-react';
 import { TOUR_CATEGORIES, TOUR_PACKAGES } from '../../data/tours.js';
 import { formatRupiah } from '../../utils/format.js';
 import Reveal from '../ui/Reveal.jsx';
+import TiltCard from '../ui/TiltCard.jsx';
 
 function FeaturedOverlayCard({ tour, isLarge = false, onSelect }) {
   return (
-    <article
-      className={`group relative overflow-hidden rounded-3xl bg-navy shadow-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
-        isLarge ? 'sm:row-span-2 min-h-[380px] sm:min-h-[440px]' : 'min-h-[212px]'
-      }`}
+    <TiltCard
+      maxTilt={7}
+      scale={1.015}
+      className={`rounded-3xl ${isLarge ? 'sm:row-span-2' : ''}`}
     >
+      <article
+        className={`group relative overflow-hidden rounded-3xl bg-navy shadow-md transition-shadow duration-300 ease-out hover:shadow-xl ${
+          isLarge ? 'min-h-[380px] sm:min-h-[440px] h-full' : 'min-h-[212px]'
+        }`}
+      >
       <img
         src={tour.image}
         alt={tour.title}
@@ -66,13 +72,15 @@ function FeaturedOverlayCard({ tour, isLarge = false, onSelect }) {
           </button>
         </div>
       </div>
-    </article>
+      </article>
+    </TiltCard>
   );
 }
 
 function StandardTourCard({ tour, onSelect }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
+    <TiltCard maxTilt={7} scale={1.015} className="h-full rounded-3xl">
+      <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-shadow duration-300 ease-out hover:shadow-lg">
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <img
           src={tour.image}
@@ -133,7 +141,8 @@ function StandardTourCard({ tour, onSelect }) {
           </button>
         </div>
       </div>
-    </article>
+      </article>
+    </TiltCard>
   );
 }
 

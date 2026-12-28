@@ -1,7 +1,7 @@
 export const GALLERY_ITEMS = [
   {
     id: 'gal-1',
-    src: '/images/bali.jpg',
+    src: '/images/Bali.jpg',
     title: 'Tebing Pesisir Selatan Bali',
     location: 'Bali',
     category: 'Study Tour',
@@ -9,7 +9,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'gal-2',
-    src: '/images/bromo.jpg',
+    src: '/images/Bromo.jpg',
     title: 'Golden Sunrise Gunung Bromo',
     location: 'Jawa Timur',
     category: 'Corporate',
@@ -17,7 +17,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'gal-3',
-    src: '/images/labuan-bajo.jpg',
+    src: '/images/LabuanBajo.jpg',
     title: 'Gugusan Bukit Labuan Bajo',
     location: 'NTT',
     category: 'Domestik',
